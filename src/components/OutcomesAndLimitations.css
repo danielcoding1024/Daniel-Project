@@ -1,0 +1,428 @@
+/* 基础容器 - 使用相对单位 */
+.outcomes-and-limitations-container {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  background: transparent; /* 透明，让固定背景层显示 */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden; /* 防止横向滚动 */
+}
+
+/* 固定红色背景层 - 最底层，不随页面滚动 */
+.outcomes-and-limitations-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; /* 使用 100% 而不是 100vw，避免包含滚动条宽度 */
+  height: 100vh;
+  min-height: 100%;
+  background: #4A0000;
+  z-index: 0; /* 最底层 */
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   顶部Header区域
+   ============================================ */
+.outcomes-and-limitations-header-wrapper {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60.42%; /* 1160/1920 */
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  z-index: 100; /* 在红色背景层之上 */
+  background: transparent; /* 透明，让固定背景层显示 */
+}
+
+/* 主图片 */
+.outcomes-and-limitations-header-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1160 / 434;
+  display: block;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* 标题区域 */
+.outcomes-and-limitations-title-section {
+  position: absolute;
+  left: 3.95%; /* 46/1160 */
+  top: 34.1%; /* 148/434 */
+  width: 56.9%; /* 660/1160 */
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.outcomes-and-limitations-main-title {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  font-family: Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.67vw, 2rem);
+  line-height: 150%;
+  color: #FFFFFF;
+}
+
+.outcomes-and-limitations-subtitle {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  margin-top: 0.33em;
+  font-family: Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.875rem, 0.94vw, 1.125rem);
+  line-height: 150%;
+  color: #FFFFFF;
+}
+
+.outcomes-and-limitations-keywords {
+  position: absolute;
+  left: 3.95%; /* 46/1160 */
+  top: 55.5%; /* 241/434 */
+  width: 27.5%; /* 319/1160 */
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(1rem, 1.04vw, 1.25rem);
+  font-weight: bold;
+  line-height: 150%;
+}
+
+.outcomes-and-limitations-keyword-red {
+  color: #DF3838;
+}
+
+.outcomes-and-limitations-keyword-white {
+  color: #FFFFFF;
+}
+
+/* 导航栏 */
+.outcomes-and-limitations-overlay-box {
+  position: absolute;
+  left: 0;
+  bottom: 0; /* 导航栏底部与图片底部对齐 */
+  width: 100%;
+  height: auto;
+  min-height: 58px;
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+
+.outcomes-and-limitations-nav {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.outcomes-and-limitations-nav-item {
+  position: relative;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  height: 100%;
+  min-height: 58px;
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(0.75rem, 0.83vw, 1rem);
+  font-weight: normal;
+  line-height: 150%;
+  color: #C8C8C8;
+  cursor: pointer;
+  transition: color 0.2s ease, font-weight 0.2s ease, opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.outcomes-and-limitations-nav-item:hover {
+  color: #FFFFFF;
+  opacity: 0.9;
+}
+
+.outcomes-and-limitations-nav-item.active {
+  color: #C8C8C8;
+  font-weight: bold;
+}
+
+.outcomes-and-limitations-nav-item.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 60%;
+  height: 4px;
+  background: #DF3838;
+  border-radius: 2px 2px 0 0;
+}
+
+.outcomes-and-limitations-nav-item:focus {
+  outline: none;
+  border: none;
+}
+
+/* 白色背景内容区域 - 自适应高度 */
+.outcomes-and-limitations-white-box {
+  position: relative;
+  width: 60.42%; /* 1160/1920 */
+  max-width: 1160px;
+  margin: 0 auto;
+  margin-top: calc(60.42vw * 434 / 1160); /* 根据固定 header 的高度计算，在1920px下约为434px */
+  padding: clamp(20px, 2.6vw, 50px) clamp(20px, 2.6vw, 50px); /* 自适应内边距，50px at 1920px */
+  padding-bottom: clamp(20px, 2.6vw, 50px); /* 底部内边距 */
+  background: #FFFFFF;
+  box-sizing: border-box;
+  min-height: calc(100vh - calc(60.42vw * 434 / 1160)); /* 至少填满剩余视口高度，高度自适应内容 */
+  z-index: 2; /* 在红色背景之上，但低于header */
+}
+
+.outcomes-and-limitations-content-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.outcomes-and-limitations-stability-text {
+  position: absolute;
+  left: 70px; /* 430px at 1920px, 相对于 white-box 宽度 (430/1160 = 37.07%) */
+  top: clamp(50px, 4.66%, 54px); /* 488px - header height (434px) = 54px, 相对于 white-box 内容区域 (54/1160 ≈ 4.66%) */
+  width: clamp(220px, 18.97%, 220px); /* 220px at 1920px, 相对于 white-box 宽度 (220/1160 = 18.97%) */
+  height: auto;
+  min-height: 60px;
+  opacity: 1;
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(16px, 1.04vw, 20px); /* 20px at 1920px */
+  font-weight: bold;
+  line-height: 150%;
+  letter-spacing: 0em;
+  color: #000000;
+  z-index: 1;
+}
+
+/* 主标题 */
+.outcomes-and-limitations-main-section-title {
+  position: absolute;
+  left: 22.4%; /* 430/1920 */
+  top: 27.71%; /* 488/1761 */
+  width: 11.46%; /* 220/1920 */
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(1rem, 1.04vw, 1.25rem);
+  font-weight: bold;
+  line-height: 150%;
+  color: #000000;
+}
+
+/* 左侧红色垂直矩形框 */
+.outcomes-and-limitations-left-red-bar {
+  position: absolute;
+  left: 22.4%; /* 430/1920 */
+  top: 35.43%; /* 624/1761 */
+  width: 1.77%; /* 34/1920 */
+  height: 27.48%; /* 484/1761 */
+  opacity: 1;
+  background: #DF3838;
+}
+
+/* 第一段文字 */
+.outcomes-and-limitations-text1 {
+  position: absolute;
+  left: 27.03%; /* 519/1920 */
+  top: 35.43%; /* 624/1761 */
+  width: 32.24%; /* 619/1920 */
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: clamp(0.875rem, 0.94vw, 1.125rem);
+  font-weight: normal;
+  line-height: 150%;
+  text-align: justify;
+  color: #3D3D3D;
+}
+
+/* 右侧装饰图片 */
+.outcomes-and-limitations-sta2-image {
+  position: absolute;
+  left: 61.98%; /* 1190/1920 */
+  top: 35.43%; /* 624/1761 */
+  width: 15.21%; /* 292/1920 */
+  height: auto;
+  aspect-ratio: 292 / 484;
+  display: block;
+  object-fit: cover;
+}
+
+/* 第一张图片 */
+.outcomes-and-limitations-sta1-image {
+  position: absolute;
+  left: 27.03%; /* 519/1920 */
+  top: 49.8%; /* 877/1761 */
+  width: 32.24%; /* 619/1920 */
+  height: auto;
+  aspect-ratio: 619 / 231;
+  display: block;
+  object-fit: cover;
+}
+
+/* 右侧红色垂直矩形框 */
+.outcomes-and-limitations-right-red-bar {
+  position: absolute;
+  left: 76.3%; /* 1465/1920 */
+  top: 64.45%; /* 1135/1761 */
+  width: 0.89%; /* 17/1920 */
+  height: 7.38%; /* 130/1761 */
+  opacity: 1;
+  background: #DF3838;
+}
+
+/* 第二段文字 */
+.outcomes-and-limitations-text2 {
+  position: absolute;
+  left: 27.03%; /* 519/1920 */
+  top: 73.31%; /* 1291/1761 */
+  width: 15.73%; /* 302/1920 */
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: clamp(0.875rem, 0.94vw, 1.125rem);
+  font-weight: normal;
+  line-height: 150%;
+  text-align: justify;
+  color: #3D3D3D;
+}
+
+/* 第三张图片 */
+.outcomes-and-limitations-sta3-image {
+  position: absolute;
+  left: 46.09%; /* 885/1920 */
+  top: 73.37%; /* 1292/1761 */
+  width: 31.09%; /* 597/1920 */
+  height: auto;
+  aspect-ratio: 597 / 336;
+  display: block;
+  object-fit: cover;
+}
+
+/* 底部导航 */
+.outcomes-and-limitations-bottom-nav {
+  position: absolute;
+  left: 0;
+  top: 95.46%; /* 1681/1761 */
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  opacity: 1;
+}
+
+.outcomes-and-limitations-bottom-nav-item-left {
+  position: absolute;
+  left: 23.91%; /* 459/1920 */
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.68vw;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.outcomes-and-limitations-bottom-nav-item-right {
+  position: absolute;
+  left: 63.96%; /* 1228/1920 */
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.68vw;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.outcomes-and-limitations-nav-icon-left,
+.outcomes-and-limitations-nav-icon-right {
+  width: clamp(12px, 0.83vw, 16px);
+  height: clamp(12px, 0.83vw, 16px);
+  opacity: 1;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.outcomes-and-limitations-bottom-nav-item-left:hover,
+.outcomes-and-limitations-bottom-nav-item-right:hover {
+  opacity: 0.8;
+}
+
+.outcomes-and-limitations-bottom-nav-text {
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(1rem, 1.04vw, 1.25rem);
+  font-weight: bold;
+  line-height: 150%;
+  color: #3D3D3D;
+  white-space: nowrap;
+}
+
+/* 响应式调整 */
+@media (max-width: 1440px) {
+  .outcomes-and-limitations-header-image,
+  .outcomes-and-limitations-white-box,
+  .outcomes-and-limitations-overlay-box {
+    left: 10%;
+    width: 80%;
+  }
+  
+  .outcomes-and-limitations-title-section,
+  .outcomes-and-limitations-keywords {
+    left: 10%;
+  }
+  
+  .outcomes-and-limitations-main-section-title,
+  .outcomes-and-limitations-left-red-bar,
+  .outcomes-and-limitations-text1,
+  .outcomes-and-limitations-sta2-image,
+  .outcomes-and-limitations-sta1-image,
+  .outcomes-and-limitations-right-red-bar,
+  .outcomes-and-limitations-text2,
+  .outcomes-and-limitations-sta3-image {
+    left: 10%;
+    width: 80%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .outcomes-and-limitations-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+  
+  .outcomes-and-limitations-nav-item {
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+}

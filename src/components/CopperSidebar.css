@@ -1,0 +1,122 @@
+.copper-sidebar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 100;
+}
+
+.copper-sidebar-card {
+  position: relative;
+  background: #F5F5F5;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-height: 64px;
+  z-index: 101;
+  pointer-events: auto;
+}
+
+.copper-sidebar-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.copper-sidebar-card.active {
+  background: #FFFFFF;
+}
+
+.copper-sidebar-card.inactive {
+  background: #F5F5F5;
+  opacity: 0.6;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.copper-sidebar-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.copper-sidebar-icon-image {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.copper-sidebar-icon-svg {
+  width: 52px;
+  height: 52px;
+  color: #655240;
+  transition: all 0.3s ease;
+}
+
+.copper-sidebar-card.inactive .copper-sidebar-icon-image,
+.copper-sidebar-card.inactive .copper-sidebar-icon-svg {
+  opacity: 0.6;
+}
+
+.copper-sidebar-card.active .copper-sidebar-icon-svg {
+  color: #655240;
+}
+
+.copper-sidebar-card.inactive .copper-sidebar-icon-svg {
+  color: #405265;
+}
+
+.copper-sidebar-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'Source Han Sans', 'Noto Sans SC', sans-serif;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 124.45%;
+  letter-spacing: 0em;
+  font-variation-settings: "opsz" auto;
+  font-feature-settings: "kern" on;
+  color: #655240;
+  min-height: 35px;
+  width: auto;
+  transition: all 0.3s ease;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.copper-sidebar-text span {
+  display: block;
+  line-height: 124.45%;
+}
+
+.copper-sidebar-card.active .copper-sidebar-text {
+  color: #655240;
+  min-height: 70px;
+  width: auto;
+  line-height: 124%;
+}
+
+.copper-sidebar-card.inactive .copper-sidebar-text {
+  color: #405265;
+  min-height: 35px;
+  width: auto;
+  line-height: 124.45%;
+}

@@ -1,0 +1,152 @@
+.copper-container {
+  position: relative;
+  width: 1920px;
+  max-width: 100vw;
+  margin: 0 auto;
+  padding: 0;
+  background-color: #fff;
+  min-height: 19745px;
+  overflow-x: hidden;
+  transform-origin: top center;
+}
+
+/* 响应式缩放 */
+@media (max-width: 1920px) {
+  .copper-container {
+    transform: scale(calc(100vw / 1920));
+    width: 1920px;
+  }
+}
+
+@media (min-width: 1921px) {
+  .copper-container {
+    transform: scale(1);
+  }
+}
+
+.copper-sidebar {
+  position: absolute;
+  left: 1454px;
+  top: 131px;
+  width: 314px;
+  height: calc(100vh - 131px);
+  max-height: calc(19745px - 131px);
+  opacity: 1;
+  background: #E4E1DD;
+  overflow-y: auto;
+  box-sizing: border-box;
+  z-index: 100;
+  pointer-events: auto;
+  transition: none;
+}
+
+/* 响应式调整初始位置 */
+@media (max-width: 1920px) {
+  .copper-sidebar {
+    left: calc((100vw - 1920px) / 2 + 1454px);
+  }
+}
+
+/* 当滚动超过 131px 时，侧边栏变为 fixed，跟随屏幕滑动 */
+/* position 和定位属性通过 JavaScript 动态设置 */
+
+.copper-header {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 1920px;
+  height: 131px;
+  opacity: 1;
+  background: #F7F5F2;
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.23);
+}
+
+.copper-icon {
+  position: absolute;
+  left: 200px;
+  top: 22px;
+  width: 88px;
+  height: 88px;
+  opacity: 1;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  object-fit: contain;
+}
+
+.copper-title {
+  position: absolute;
+  left: 327px;
+  top: 55px;
+  width: 224px;
+  height: 38px;
+  opacity: 1;
+  font-family: 'MiSans', system-ui, -apple-system, sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 124.45%;
+  letter-spacing: 0em;
+  font-variation-settings: "opsz" auto;
+  font-feature-settings: "kern" on;
+  color: #89592C;
+  margin: 0;
+  padding: 0;
+}
+
+.copper-image {
+  position: absolute;
+  opacity: 1;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  object-fit: contain;
+}
+
+.copper-image-01 {
+  left: 180px;
+  top: 80px;
+  width: 915px;
+  height: 676px;
+}
+
+.copper-image-02 {
+  left: 181px;
+  top: 600px;
+  width: 915px;
+  height: 1024px;
+}
+
+.copper-image-03 {
+  left: 180px;
+  top: 1200px;
+  width: 915px;
+  height: 2919px;
+}
+
+.copper-image-04 {
+  left: 180px;
+  top: 3100px;
+  width: 915px;
+  height: 5685px;
+}
+
+.copper-image-05 {
+  left: 180px;
+  top: 7782px;
+  width: 915px;
+  height: 2936px;
+}
+
+.copper-image-06 {
+  left: 180px;
+  top: 10000px;
+  width: 915px;
+  height: 2961px;
+}
+
+.copper-image-07 {
+  left: 180px;
+  top: 11877px;
+  width: 915px;
+  height: 2868px;
+}

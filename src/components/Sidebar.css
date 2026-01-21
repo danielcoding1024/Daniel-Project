@@ -1,0 +1,226 @@
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  position: relative;
+  z-index: 100;
+}
+
+.sidebar-card {
+  position: relative;
+  background: #F5F5F5;
+  border-radius: 9px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-height: 48px;
+  z-index: 101;
+  pointer-events: auto;
+}
+
+.sidebar-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-card.active {
+  background: #FFFFFF;
+}
+
+.sidebar-card.inactive {
+  background: #F5F5F5;
+  opacity: 0.6;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar-icon-image {
+  width: 39px;
+  height: 39px;
+  object-fit: contain;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.sidebar-card.inactive .sidebar-icon-image {
+  opacity: 0.6;
+}
+
+.sidebar-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  font-family: 'Source Han Sans', 'Noto Sans SC', sans-serif;
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 124.45%;
+  letter-spacing: 0em;
+  font-variation-settings: "opsz" auto;
+  font-feature-settings: "kern" on;
+  color: #655240;
+  min-height: 26px;
+  width: auto;
+  transition: all 0.3s ease;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar-text span {
+  display: block;
+  line-height: 124.45%;
+}
+
+.sidebar-card.active .sidebar-text {
+  color: #655240;
+  min-height: 53px;
+  width: 110px;
+  line-height: 124%;
+}
+
+.sidebar-card.inactive .sidebar-text {
+  color: #405265;
+  min-height: 26px;
+  width: auto;
+  line-height: 124.45%;
+}
+
+/* Part Card Styles */
+.part-card {
+  background: #FFFFFF;
+  padding: 15px;
+  position: relative;
+  z-index: 10;
+}
+
+.part-content {
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.part-item {
+  padding: 9px 12px;
+  color: #8A8A8A;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  margin: 0 -12px;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.part-item:hover {
+  background: #F5F5F5;
+}
+
+.part-item.selected {
+  background: #E8E8E8;
+  color: #2A2A2A;
+  font-weight: 500;
+}
+
+.part-item-main {
+  color: #2A2A2A;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.part-item-main.selected {
+  background: #E8E8E8;
+  color: #2A2A2A;
+  font-weight: 600;
+}
+
+.part-item:not(.part-item-main) {
+  color: #8A8A8A;
+  font-weight: 400;
+}
+
+.part-item:not(.part-item-main).selected {
+  background: #E8E8E8;
+  color: #2A2A2A;
+  font-weight: 500;
+}
+
+.part-divider {
+  height: 1px;
+  background: #E0E0E0;
+  margin: 6px 0;
+}
+
+/* Log Card Styles */
+.log-card {
+  background: #FFFFFF;
+  padding: 15px;
+}
+
+.log-content {
+  width: 100%;
+}
+
+.log-item {
+  padding: 9px 0;
+  color: #4A4A4A;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4.5px;
+  padding-left: 6px;
+  margin-left: -6px;
+}
+
+.log-item:hover {
+  background: #F5F5F5;
+}
+
+.log-item.selected {
+  background: #E8E8E8;
+  color: #2A2A2A;
+  font-weight: 600;
+}
+
+.log-divider {
+  height: 1px;
+  background: #E0E0E0;
+  margin: 6px 0;
+}
+
+/* Sidebar Card Image Styles */
+.sidebar-card-image-wrapper {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.sidebar-card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  object-fit: contain;
+}

@@ -1,0 +1,394 @@
+/* 基础容器 - 使用相对单位 */
+.singapore-paradox-container {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  background: transparent; /* 透明，让固定背景层显示 */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden; /* 防止横向滚动 */
+}
+
+/* 固定红色背景层 - 最底层，不随页面滚动 */
+.singapore-paradox-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; /* 使用 100% 而不是 100vw，避免包含滚动条宽度 */
+  height: 100vh;
+  min-height: 100%;
+  background: #4A0000;
+  z-index: 0; /* 最底层 */
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   顶部Header区域
+   ============================================ */
+.singapore-paradox-header-wrapper {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60.42%; /* 1160/1920 */
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  z-index: 100; /* 在红色背景层之上 */
+  background: transparent; /* 透明，让固定背景层显示 */
+}
+
+/* 主图片 */
+.singapore-paradox-header-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1160 / 434;
+  display: block;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* 标题区域 */
+.singapore-paradox-title-section {
+  position: absolute;
+  left: 3.95%; /* 46/1160 */
+  top: 34.1%; /* 148/434 */
+  width: 56.9%; /* 660/1160 */
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.singapore-paradox-main-title {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  font-family: Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.67vw, 2rem);
+  line-height: 150%;
+  color: #FFFFFF;
+}
+
+.singapore-paradox-subtitle {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  margin-top: 0.33em;
+  font-family: Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.875rem, 0.94vw, 1.125rem);
+  line-height: 150%;
+  color: #FFFFFF;
+}
+
+.singapore-paradox-keywords {
+  position: absolute;
+  left: 3.95%; /* 46/1160 */
+  top: 55.5%; /* 241/434 */
+  width: 27.5%; /* 319/1160 */
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(1rem, 1.04vw, 1.25rem);
+  font-weight: bold;
+  line-height: 150%;
+}
+
+.singapore-paradox-keyword-red {
+  color: #DF3838;
+}
+
+.singapore-paradox-keyword-white {
+  color: #FFFFFF;
+}
+
+/* 导航栏 */
+.singapore-paradox-overlay-box {
+  position: absolute;
+  left: 0;
+  bottom: 0; /* 导航栏底部与图片底部对齐 */
+  width: 100%;
+  height: auto;
+  min-height: 58px;
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+
+.singapore-paradox-nav {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.singapore-paradox-nav-item {
+  position: relative;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  height: 100%;
+  min-height: 58px;
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(0.75rem, 0.83vw, 1rem);
+  font-weight: normal;
+  line-height: 150%;
+  color: #C8C8C8;
+  cursor: pointer;
+  transition: color 0.2s ease, font-weight 0.2s ease, opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.singapore-paradox-nav-item:hover {
+  color: #FFFFFF;
+  opacity: 0.9;
+}
+
+.singapore-paradox-nav-item.active {
+  color: #C8C8C8;
+  font-weight: bold;
+}
+
+.singapore-paradox-nav-item.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 60%;
+  height: 4px;
+  background: #DF3838;
+  border-radius: 2px 2px 0 0;
+}
+
+.singapore-paradox-nav-item:focus {
+  outline: none;
+  border: none;
+}
+
+/* 白色背景内容区域 - 自适应高度 */
+.singapore-paradox-white-box {
+  position: relative;
+  width: 60.42%; /* 1160/1920 */
+  max-width: 1160px;
+  margin: 0 auto;
+  margin-top: calc(60.42vw * 434 / 1160); /* 根据固定 header 的高度计算，在1920px下约为434px */
+  padding: clamp(20px, 2.6vw, 50px) clamp(20px, 2.6vw, 50px); /* 自适应内边距，50px at 1920px */
+  padding-bottom: clamp(20px, 2.6vw, 50px); /* 底部内边距 */
+  background: #FFFFFF;
+  box-sizing: border-box;
+  min-height: calc(100vh - calc(60.42vw * 434 / 1160)); /* 至少填满剩余视口高度，高度自适应内容 */
+  z-index: 2; /* 在红色背景之上，但低于header */
+}
+
+.singapore-paradox-content-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* 主标题 */
+.singapore-paradox-main-section-title {
+  position: absolute;
+  left: 22.4%; /* 430/1920 */
+  top: 28.98%; /* 488/1684 */
+  width: 15.68%; /* 301/1920 */
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(1rem, 1.04vw, 1.25rem);
+  font-weight: bold;
+  line-height: 150%;
+  color: #000000;
+}
+
+/* 左侧红色垂直矩形框（上方） */
+.singapore-paradox-left-red-bar-top {
+  position: absolute;
+  left: 22.4%; /* 430/1920 */
+  top: 37.05%; /* 624/1684 */
+  width: 1.77%; /* 34/1920 */
+  height: 30.76%; /* 518/1684 */
+  opacity: 1;
+  background: #DF3838;
+}
+
+/* 文字内容 */
+.singapore-paradox-text {
+  position: absolute;
+  left: 27.03%; /* 519/1920 */
+  top: 37.05%; /* 624/1684 */
+  width: 19.32%; /* 371/1920 */
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: clamp(0.875rem, 0.94vw, 1.125rem);
+  font-weight: normal;
+  line-height: 150%;
+  text-align: justify;
+  color: #3D3D3D;
+}
+
+/* 第一张图片 */
+.singapore-paradox-image1 {
+  position: absolute;
+  left: 48.33%; /* 928/1920 */
+  top: 37.17%; /* 626/1684 */
+  width: 28.85%; /* 554/1920 */
+  height: auto;
+  aspect-ratio: 554 / 346;
+  display: block;
+  object-fit: cover;
+}
+
+/* 第二张图片 */
+.singapore-paradox-image2 {
+  position: absolute;
+  left: 48.33%; /* 928/1920 */
+  top: 58.37%; /* 983/1684 */
+  width: 28.85%; /* 554/1920 */
+  height: auto;
+  aspect-ratio: 554 / 270;
+  display: block;
+  object-fit: cover;
+}
+
+/* 左侧红色垂直矩形框（下方） */
+.singapore-paradox-left-red-bar-bottom {
+  position: absolute;
+  left: 22.4%; /* 430/1920 */
+  top: 67.82%; /* 1142/1684 */
+  width: 1.77%; /* 34/1920 */
+  height: 6.59%; /* 111/1684 */
+  opacity: 1;
+  background: #DF3838;
+}
+
+/* 第三张图片 */
+.singapore-paradox-image3 {
+  position: absolute;
+  left: 27.03%; /* 519/1920 */
+  top: 74.41%; /* 1253/1684 */
+  width: 21.15%; /* 406/1920 */
+  height: auto;
+  aspect-ratio: 406 / 307;
+  display: block;
+  object-fit: cover;
+}
+
+/* 右侧红色垂直矩形框 */
+.singapore-paradox-right-red-bar {
+  position: absolute;
+  left: 76.3%; /* 1465/1920 */
+  top: 84.92%; /* 1430/1684 */
+  width: 0.89%; /* 17/1920 */
+  height: 7.72%; /* 130/1684 */
+  opacity: 1;
+  background: #DF3838;
+}
+
+/* 底部导航 */
+.singapore-paradox-bottom-nav {
+  position: absolute;
+  left: 0;
+  top: 95.25%; /* 1604/1684 */
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  opacity: 1;
+}
+
+.singapore-paradox-bottom-nav-item-left {
+  position: absolute;
+  left: 23.91%; /* 459/1920 */
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.68vw;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.singapore-paradox-nav-icon-left {
+  width: clamp(12px, 0.83vw, 16px);
+  height: clamp(12px, 0.83vw, 16px);
+  opacity: 1;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.singapore-paradox-bottom-nav-item-left:hover {
+  opacity: 0.8;
+}
+
+.singapore-paradox-bottom-nav-text {
+  font-family: Tahoma, sans-serif;
+  font-size: clamp(1rem, 1.04vw, 1.25rem);
+  font-weight: bold;
+  line-height: 150%;
+  color: #3D3D3D;
+  white-space: nowrap;
+}
+
+/* 响应式调整 */
+@media (max-width: 1440px) {
+  .singapore-paradox-header-image,
+  .singapore-paradox-white-box,
+  .singapore-paradox-overlay-box {
+    left: 10%;
+    width: 80%;
+  }
+  
+  .singapore-paradox-title-section,
+  .singapore-paradox-keywords {
+    left: 10%;
+  }
+  
+  .singapore-paradox-main-section-title,
+  .singapore-paradox-left-red-bar-top,
+  .singapore-paradox-text,
+  .singapore-paradox-image1,
+  .singapore-paradox-image2,
+  .singapore-paradox-left-red-bar-bottom,
+  .singapore-paradox-image3,
+  .singapore-paradox-right-red-bar {
+    left: 10%;
+    width: 80%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .singapore-paradox-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+  
+  .singapore-paradox-nav-item {
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+}

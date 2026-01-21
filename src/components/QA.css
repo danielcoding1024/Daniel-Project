@@ -1,0 +1,177 @@
+.qa-container {
+  width: 63%;
+  margin: 0 auto;
+  padding: 0;
+  background-color: #fff;
+  min-height: 100%;
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: auto;
+  margin-left: 120px;
+  margin-top: 42px;
+}
+
+.qa-header {
+  position: relative;
+  width: 100%;
+  min-height: 2430px;
+  z-index: 2;
+}
+
+.qa-header-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding-top: 0;
+  z-index: 2;
+}
+
+.qa-sidebar {
+  position: absolute;
+  top: 634px;
+  left: 1520px;
+  width: 345px;
+  height: calc(100vh - 834px);
+  max-height: calc(9879px - 834px);
+  opacity: 1;
+  background: #D4DDE5;
+  padding: 15px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  z-index: 1000;
+  pointer-events: auto;
+  visibility: visible;
+  border: 1px solid rgba(199, 199, 199, 0.55);
+  transition: none;
+}
+
+/* 响应式调整初始位置 */
+@media (max-width: 1920px) {
+  .qa-sidebar {
+    left: calc((100vw - 1920px) / 2 + 1520px);
+  }
+}
+
+/* 当滚动超过 834px 时，侧边栏变为 fixed，跟随屏幕滑动 */
+/* position 和定位属性通过 JavaScript 动态设置 */
+
+.qa-header-image {
+  position: absolute;
+  left: 96px;
+  width: 1360px;
+  height: auto;
+  opacity: 1;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  object-fit: contain;
+  z-index: 10;
+}
+
+/* 额外图片的样式 */
+.qa-additional-image {
+  position: absolute;
+  left: 96px;
+  width: 915px;
+  height: auto;
+  opacity: 1;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  object-fit: contain;
+  z-index: 10;
+}
+
+/* 透明按钮用于定位跳转位置 */
+.qa-part-anchor {
+  position: absolute;
+  width: 1360px;
+  height: 1px;
+  left: 96px;
+  pointer-events: none;
+  scroll-margin-top: 50px;
+  z-index: 1;
+}
+
+
+
+.qa-content {
+  padding: 20px 0;
+}
+
+.qa-search {
+  margin-bottom: 30px;
+}
+
+.qa-search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.qa-search-input:focus {
+  border-color: #646cff;
+}
+
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qa-item {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.qa-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.qa-question {
+  margin-bottom: 12px;
+}
+
+.qa-category {
+  display: inline-block;
+  background: #646cff;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+.qa-question h3 {
+  display: inline;
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+  font-weight: 600;
+}
+
+.qa-answer {
+  color: #666;
+  line-height: 1.6;
+}
+
+.qa-answer p {
+  margin: 0;
+}
+
+.qa-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
